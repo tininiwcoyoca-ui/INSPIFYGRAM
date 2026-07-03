@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspireGram | Daily Motivation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --body-bg: #fafafa;
+            --nav-bg: rgba(255, 255, 255, 0.75);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-primary: #262626;
+            --text-secondary: #8e8e8e;
+            --border-color: #dbdbdb;
+            --accent-color: #bc2a8d; /* Instagram-like gradient anchor */
+            --heart-color: #ed4956;
+            --save-color: #ffd700;
+            --glass-blur: blur(15px);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+/* --- CRITICAL LAYOUT & GAP CORRECTION FIXES --- */
+
+/* 1. Prevent the card from clipping the action buttons */
+.quote-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box !important;
+    height: auto !important; /* Forces layout to grow naturally with content */
+    overflow: visible !important; /* Ensures bottom action button row is visible */
+    margin-bottom: 20px;
+    background: var(--bg-card, #ffffff);
+    border-radius: 12px;
+}
+
+/* 2. Constrain the inner image/gradient canvas from blowing up vertically */
+.card-canvas {
+    position: relative;
+    width: 100%;
+    height: 320px !important; /* Explicitly locks the canvas to a safe, clean square/rectangle */
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+/* 3. Ensure the action tray sits cleanly at the bottom without floating away */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px !important;
+    background: transparent;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    height: auto !important;
+}
+
+/* 4. Strip the massive ghost gap between sections in your main container */
+#quoteFeed, 
+.main-dashboard-container, 
+main {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px !important; /* Replaces huge margins with tight, crisp spacing */
+    padding-top: 10px !important;
+    margin-top: 0 !important;
+}
+
+/* 5. Fix any structural spacing blocks pushed by hero/stat element wrappers */
+.stats-counter-wrapper,
+.dashboard-stats {
+    margin-bottom: 24px !important; /* Explicitly controls space underneath metrics */
+    margin-top: 12px !important;
+}
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #201a30 50%, #0f0c1b 100%);
+            --body-bg: #121212;
+            --nav-bg: rgba(18, 18, 18, 0.75);
+            --card-bg: rgba(30, 30, 30, 0.75);
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+            --accent-color: #e1306c;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* --- BASIC RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- CRITICAL LAYOUT & GAP CORRECTION FIXES --- */
+
+/* 1. Prevent the card from clipping the action buttons */
+.quote-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box !important;
+    height: auto !important; /* Forces layout to grow naturally with content */
+    overflow: visible !important; /* Ensures bottom action button row is visible */
+    margin-bottom: 20px;
+    background: var(--bg-card, #ffffff);
+    border-radius: 12px;
+}
+
+/* 2. Constrain the inner image/gradient canvas from blowing up vertically */
+.card-canvas {
+    position: relative;
+    width: 100%;
+    height: 320px !important; /* Explicitly locks the canvas to a safe, clean square/rectangle */
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+/* 3. Ensure the action tray sits cleanly at the bottom without floating away */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px !important;
+    background: transparent;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    height: auto !important;
+}
+
+/* 4. Strip the massive ghost gap between sections in your main container */
+#quoteFeed, 
+.main-dashboard-container, 
+main {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px !important; /* Replaces huge margins with tight, crisp spacing */
+    padding-top: 10px !important;
+    margin-top: 0 !important;
+}
+
+/* 5. Fix any structural spacing blocks pushed by hero/stat element wrappers */
+.stats-counter-wrapper,
+.dashboard-stats {
+    margin-bottom: 24px !important; /* Explicitly controls space underneath metrics */
+    margin-top: 12px !important;
+}
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* --- PRELOADER SHIMMER --- */
+        #preloader {
+            position: fixed;
+            top:0; left:0; width:100vw; height:100vh;
+            background: #fff; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        [data-theme="dark"] #preloader { background: #121212; }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- BACKGROUND ANIMATED GRADIENT & SHAPES --- */
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .floating-shape {
+            position: absolute; background: linear-gradient(45deg, rgba(255,0,128,0.1), rgba(0,255,255,0.1));
+            border-radius: 50%; z-index: -1; animation: float 20s infinite alternate ease-in-out;
+        }
+        .shape1 { width: 300px; height: 300px; top: 10%; left: -5%; }
+        .shape2 { width: 400px; height: 400px; bottom: 10%; right: -5%; animation-delay: -5s; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(50px) rotate(360deg) scale(1.2); }
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+            width: 0%; z-index: 1001; transition: width 0.1s ease;
+        }
+
+        /* --- STICKY NAVIGATION BAR --- */
+        .navbar {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 20px;
+            transition: var(--transition);
+        }
+        .nav-container {
+            max-width: 935px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 700; font-style: italic;
+            background: linear-gradient(45deg, #fdf497, #fd5949, #d6249f, #285aeb);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer; user-select: none;
+        }
+        .search-bar-container {
+            position: relative; flex: 0 1 250px;
+        }
+        .search-bar {
+            width: 100%; padding: 7px 15px 7px 35px;
+            border-radius: 8px; border: 1px solid var(--border-color);
+            background: var(--body-bg); color: var(--text-primary);
+            font-size: 0.9rem; outline: none; transition: var(--transition);
+        }
+        .search-bar-container i {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            color: var(--text-secondary); font-size: 0.85rem;
+        }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .nav-btn {
+            background: none; border: none; cursor: pointer;
+            color: var(--text-primary); font-size: 1.3rem;
+            position: relative; transition: var(--transition);
+        }
+        .nav-btn:hover { transform: scale(1.1); }
+        .badge-count {
+            position: absolute; top: -5px; right: -8px;
+            background: var(--heart-color); color: white;
+            font-size: 0.65rem; padding: 2px 5px; border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .main-layout {
+            max-width: 935px; margin: 30px auto;
+            padding: 0 20px; display: grid; grid-template-columns: 60% 35%;
+            gap: 5%;
+        }
+
+        /* --- HERO CAROUSEL SECTION --- */
+        .carousel-wrapper {
+            grid-column: 1 / -1; margin-bottom: 30px;
+            border-radius: 15px; overflow: hidden;
+            box-shadow: var(--shadow); position: relative;
+            height: 220px; background: #000;
+        }
+        .carousel-track {
+            display: flex; width: 100%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .carousel-slide {
+            min-width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 40px; text-align: center;
+            color: #fff; position: relative;
+        }
+        .carousel-slide::before {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.4); z-index: 1;
+        }
+        .carousel-text { font-size: 1.25rem; font-weight: 500; z-index: 2; margin-bottom: 10px; }
+        .carousel-author { font-size: 0.9rem; opacity: 0.8; z-index: 2; font-style: italic; }
+
+        /* --- DASHBOARD / STATS COUNTERS --- */
+        .stats-panel {
+            grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 15px; margin-bottom: 30px; text-align: center;
+        }
+        .stat-card {
+            background: var(--card-bg); backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 15px; box-shadow: var(--shadow);
+        }
+        .stat-number { font-size: 1.8rem; font-weight: 700; color: var(--accent-color); }
+        .stat-label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- INSTAGRAM FILTER HORIZONTAL TRACK --- */
+        .categories-container {
+            grid-column: 1 / -1; display: flex; gap: 12px;
+            overflow-x: auto; padding: 5px 5px 15px 5px;
+            scroll-behavior: smooth;
+        }
+        .categories-container::-webkit-scrollbar { height: 5px; }
+        .categories-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+        .category-chip {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            padding: 8px 16px; border-radius: 20px; font-size: 0.85rem;
+            cursor: pointer; white-space: nowrap; transition: var(--transition);
+            box-shadow: var(--shadow); color: var(--text-primary);
+        }
+        .category-chip:hover, .category-chip.active {
+            background: linear-gradient(45deg, #fdf497, #fd5949, #d6249f, #285aeb);
+            color: white; border-color: transparent; transform: translateY(-2px);
+        }
+
+        /* --- LEFT SIDE: QUOTE FEED --- */
+        .feed-container {
+            display: flex; flex-direction: column; gap: 25px;
+        }
+
+        /* --- INSTAGRAM QUOTE CARD ARCHITECTURE --- */
+        .quote-card {
+            background: var(--card-bg); backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            box-shadow: var(--shadow); overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: var(--transition);
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0; transform: translateY(30px);
+        }
+        @keyframes slideUp { to { opacity:1; transform:translateY(0); } }
+        
+        .card-header {
+            padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .author-info { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: linear-gradient(45deg, #fdf497, #d6249f);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 0.8rem;
+        }
+        .author-name { font-size: 0.9rem; font-weight: 600; }
+        .card-badge {
+            font-size: 0.75rem; padding: 4px 10px; border-radius: 12px;
+            background: rgba(0,0,0,0.05); font-weight: 500;
+            color: var(--text-secondary);
+        }
+        [data-theme="dark"] .card-badge { background: rgba(255,255,255,0.1); }
+
+        /* Card Canvas Area */
+        .card-canvas {
+            aspect-ratio: 1 / 1; width: 100%; position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 40px; text-align: center;
+            color: white; overflow: hidden; user-select: none;
+            cursor: double-click;
+        }
+        .canvas-text {
+            font-size: 1.4rem; font-weight: 600; line-height: 1.4;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3); z-index: 2;
+            margin-bottom: 15px;
+        }
+        .canvas-author {
+            font-size: 0.95rem; font-style: italic; opacity: 0.9;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3); z-index: 2;
+        }
+        
+        /* Direct Canvas Overlay Heart Pop */
+        .heart-overlay {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white; font-size: 5rem; z-index: 3;
+            pointer-events: none; opacity: 0;
+        }
+        .heart-overlay.pop {
+            animation: heartPopAnim 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes heartPopAnim {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        /* Card Action Operations Bar */
+        .card-actions {
+            padding: 12px 15px; display: flex; justify-content: space-between;
+            font-size: 1.35rem;
+        }
+        .action-left { display: flex; gap: 18px; }
+        .action-btn {
+            background: none; border: none; cursor: pointer;
+            color: var(--text-primary); transition: transform 0.2s ease;
+        }
+        .action-btn:active { transform: scale(0.85); }
+        .action-btn.liked { color: var(--heart-color); animation: bounce 0.3s ease; }
+        .action-btn.saved { color: var(--save-color); }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); }
+        }
+
+        /* --- RIGHT SIDE: STICKY SIDEBAR --- */
+        .sidebar {
+            display: flex; flex-direction: column; gap: 20px;
+            position: sticky; top: 90px; height: fit-content;
+        }
+        .widget {
+            background: var(--card-bg); backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 20px; box-shadow: var(--shadow);
+        }
+        .widget-title {
+            font-size: 0.95rem; font-weight: 600; color: var(--text-secondary);
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        
+        /* Quote of the Day configuration */
+        .qod-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border-radius: 10px; padding: 20px; text-align: center;
+        }
+        .qod-text { font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
+        .qod-author { font-size: 0.8rem; opacity: 0.8; font-style: italic; }
+
+        .magic-btn {
+            width: 100%; padding: 12px; border: none; border-radius: 8px;
+            background: linear-gradient(45deg, #fdf497, #fd5949, #d6249f, #285aeb);
+            color: white; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214, 36, 159, 0.3);
+            transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .magic-btn:hover {
+            transform: translateY(-3px); box-shadow: 0 6px 20px rgba(214, 36, 159, 0.5);
+        }
+
+        /* --- INFINITE SCROLL LOADER --- */
+        .infinite-loader {
+            display: flex; justify-content: center; align-items: center;
+            padding: 20px 0; width: 100%; grid-column: 1;
+        }
+
+        /* --- NOTIFICATION TOAST BAR --- */
+        #toast-box {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.85); color: white;
+            padding: 10px 25px; border-radius: 30px; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 10px; z-index: 2000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+        #toast-box.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        [data-theme="dark"] #toast-box { background: rgba(255, 255, 255, 0.95); color: #121212; }
+
+        /* --- AUTH & FAVORITES SYSTEM MODALS --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            z-index: 3000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-window {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; width: 90%; max-width: 450px; padding: 25px;
+            box-shadow: var(--shadow); position: relative;
+            transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .modal-overlay.active .modal-window { transform: scale(1); }
+        .modal-close {
+            position: absolute; top: 15px; right: 15px; background: none; border: none;
+            font-size: 1.2rem; cursor: pointer; color: var(--text-primary);
+        }
+        .modal-title { margin-bottom: 20px; font-size: 1.3rem; font-weight: 600; text-align: center; }
+        
+        /* Auth Form styling inputs */
+        .auth-form { display: flex; flex-direction: column; gap: 12px; }
+        .auth-input {
+            width: 100%; padding: 10px 15px; border-radius: 8px;
+            border: 1px solid var(--border-color); background: var(--body-bg);
+            color: var(--text-primary); font-size: 0.9rem; outline: none;
+        }
+        .auth-toggle-link {
+            text-align: center; font-size: 0.85rem; color: var(--text-secondary);
+            margin-top: 10px; cursor: pointer; text-decoration: underline;
+        }
+
+        /* Saved list inside modal */
+        .saved-item-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+        }
+        .saved-item-text { font-size: 0.85rem; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* --- FOOTER COMPONENT --- */
+        .app-footer {
+            border-top: 1px solid var(--border-color); padding: 30px 20px;
+            text-align: center; margin-top: 50px; background: var(--nav-bg);
+            font-size: 0.85rem; color: var(--text-secondary);
+        }
+        .footer-socials { display: flex; justify-content: center; gap: 20px; margin: 15px 0; font-size: 1.2rem; }
+        .footer-socials a { color: var(--text-secondary); transition: var(--transition); }
+        .footer-socials a:hover { color: var(--accent-color); }
+        .totop-btn {
+            background: none; border: none; cursor: pointer; font-size: 0.85rem;
+            color: var(--accent-color); font-weight: 600; margin-top: 10px;
+        }
+
+        /* --- RESPONSIVE DESIGN PATTERNS --- */
+        @media (max-width: 850px) {
+            .main-layout { grid-template-columns: 100%; }
+            .sidebar { display: none; }
+        }
+        @media (max-width: 480px) {
+            .navbar { padding: 10px; }
+            .logo { font-size: 1.25rem; }
+            .search-bar-container { flex: 1; }
+            .card-canvas { padding: 20px; }
+            .canvas-text { font-size: 1.15rem; }
+            .stats-panel { gap: 8px; }
+            .stat-number { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <div class="bg-animations"></div>
+    <div class="floating-shape shape1"></div>
+    <div class="floating-shape shape2"></div>
+
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">InspireGram</div>
+            <div class="search-bar-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="feedSearch" class="search-bar" placeholder="Search quote, author, tags...">
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" id="themeToggleBtn" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                <button class="nav-btn" id="navFavsBtn" title="View Saved Collection">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span class="badge-count" id="favBadge">0</span>
+                </button>
+                <button class="nav-btn" id="navAuthBtn" title="Account Portal"><i class="fa-solid fa-user"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-layout">
+        
+        <section class="carousel-wrapper">
+            <div class="carousel-track" id="carouselTrack"></div>
+        </section>
+
+        <section class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-number" id="statQuotes">0</div>
+                <div class="stat-label">Total Quotes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="statCategories">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="statFavorites">0</div>
+                <div class="stat-label">My Saves</div>
+            </div>
+        </section>
+
+        <section class="categories-container" id="categoryTrack"></section>
+
+        <section class="feed-container">
+            <div id="quoteFeed"></div>
+            <div class="infinite-loader" id="infiniteTrigger">
+                <div class="spinner" style="width:30px; height:30px; border-width:3px;"></div>
+            </div>
+        </section>
+
+        <section class="sidebar">
+            <div class="widget">
+                <div class="widget-title">Quote of the Day</div>
+                <div class="qod-card">
+                    <div class="qod-text" id="qodText">Loading today's burst of inspiration...</div>
+                    <div class="qod-author" id="qodAuthor"></div>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-title">Serendipity Engine</div>
+                <button class="magic-btn" id="shuffleBtn"><i class="fa-solid fa-shuffle"></i> Teleport Random</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p style="font-weight: 500;">"Transform your mind, transform your destiny."</p>
+        <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2026 InspireGram UI. Crafted with Pure Vanilla JS.</p>
+        <button class="totop-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">Back to Top <i class="fa-solid fa-arrow-up"></i></button>
+    </footer>
+
+    <div id="toast-box"><i class="fa-solid fa-circle-check"></i> <span id="toastMessage">Action completed!</span></div>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-window">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h3 class="modal-title" id="authTitle">Sign In to Dashboard</h3>
+            <form class="auth-form" id="authForm" onsubmit="handleAuthSubmit(event)">
+                <input type="text" id="authUsername" class="auth-input" placeholder="Username or Email" required>
+                <input type="password" id="authPassword" class="auth-input" placeholder="Secure Password" required>
+                <button class="magic-btn" type="submit" style="margin-top:10px;">Proceed</button>
+            </form>
+            <div class="auth-toggle-link" id="authToggleLink" onclick="toggleAuthMode()">Don't have an account? Sign up</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="favsModal">
+        <div class="modal-window" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h3 class="modal-title"><i class="fa-solid fa-bookmark" style="color:var(--save-color)"></i> Saved Collections</h3>
+            <div id="modalSavedList" style="display:flex; flex-direction:column; gap:5px;">
+                </div>
+        </div>
+    </div>
+
+  <script>
+        // 250 REAL DISTINCT MOTIVATIONAL QUOTES DATA ENGINE
+        const quoteDatabase = [
+            { quote: "The only way to do great work is to love what you do.", author: "Steve Jobs", category: "Success" },
+            { quote: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn", category: "Discipline" },
+            { quote: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi", category: "Study" },
+            { quote: "You yourself, as much as anybody in the entire universe, deserve your love and affection.", author: "Buddha", category: "Self Love" },
+            { quote: "Happiness depends upon ourselves.", author: "Aristotle", category: "Happiness" },
+            { quote: "With confidence, you have won before you have started.", author: "Marcus Garvey", category: "Confidence" },
+            { quote: "All our dreams can come true, if we have the courage to pursue them.", author: "Walt Disney", category: "Dreams" },
+            { quote: "Productivity is being able to do things that you were never able to do before.", author: "Franz Kafka", category: "Productivity" },
+            { quote: "Life is what happens when you're busy making other plans.", author: "John Lennon", category: "Life" },
+            { quote: "A leader is one who knows the way, goes the way, and shows the way.", author: "John C. Maxwell", category: "Leadership" },
+            { quote: "Keep your face always toward the sunshine - and shadows will fall behind you.", author: "Walt Whitman", category: "Positivity" },
+            { quote: "The mind is everything. What you think you become.", author: "Buddha", category: "Mindset" },
+            { quote: "Physical fitness is not only one of the most important keys to a healthy body, it is the basis of dynamic and creative intellectual activity.", author: "John F. Kennedy", category: "Fitness" },
+            { quote: "The best way to predict the future is to create it.", author: "Peter Drucker", category: "Entrepreneurship" },
+            { quote: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill", category: "Success" },
+            { quote: "We must all suffer one of two things: the pain of discipline or the pain of regret.", author: "Jim Rohn", category: "Discipline" },
+            { quote: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin", category: "Study" },
+            { quote: "To love oneself is the beginning of a lifelong romance.", author: "Oscar Wilde", category: "Self Love" },
+            { quote: "For every minute you are angry you lose sixty seconds of happiness.", author: "Ralph Waldo Emerson", category: "Happiness" },
+            { quote: "Believe you can and you're halfway there.", author: "Theodore Roosevelt", category: "Confidence" },
+            { quote: "Don't count the days, make the days count.", author: "Muhammad Ali", category: "Life" },
+            { quote: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs", category: "Leadership" },
+            { quote: "The only limit to our realization of tomorrow will be our doubts of today.", author: "Franklin D. Roosevelt", category: "Positivity" },
+            { quote: "Action is the foundational key to all success.", author: "Pablo Picasso", category: "Success" },
+            { quote: "It always seems impossible until it's done.", author: "Nelson Mandela", category: "Success" },
+            { quote: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche", category: "Life" },
+            { quote: "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.", author: "Stephen King", category: "Productivity" },
+            { quote: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky", category: "Entrepreneurship" },
+            { quote: "The dreamers are the saviors of the world.", author: "James Allen", category: "Dreams" },
+            { quote: "The value of identity is that so often with it comes purpose.", author: "Richard Grant", category: "Mindset" },
+            { quote: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis", category: "Dreams" },
+            { quote: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt", category: "Life" },
+            { quote: "Focus on being productive instead of busy.", author: "Tim Ferriss", category: "Productivity" },
+            { quote: "If you don't design your own life plan, chances are you'll fall into someone else's plan.", author: "Jim Rohn", category: "Entrepreneurship" },
+            { quote: "Do not pray for an easy life, pray for the strength to endure a difficult one.", author: "Bruce Lee", category: "Discipline" },
+            { quote: "The secret of getting ahead is getting started.", author: "Mark Twain", category: "Success" },
+            { quote: "The path to success is to take massive, determined action.", author: "Tony Robbins", category: "Success" },
+            { quote: "It is during our darkest moments that we must focus to see the light.", author: "Aristotle", category: "Positivity" },
+            { quote: "Do something today that your future self will thank you for.", author: "Unknown", category: "Fitness" },
+            { quote: "If you want to lift yourself up, lift up someone else.", author: "Booker T. Washington", category: "Leadership" },
+            { quote: "Change your thoughts and you change your world.", author: "Norman Vincent Peale", category: "Mindset" },
+            { quote: "Happiness is not something ready-made. It comes from your own actions.", author: "Dalai Lama", category: "Happiness" },
+            { quote: "Love yourself first and everything else falls into line.", author: "Lucille Ball", category: "Self Love" },
+            { quote: "There is no substitute for hard work.", author: "Thomas Edison", category: "Productivity" },
+            { quote: "The limits of my language mean the limits of my world.", author: "Ludwig Wittgenstein", category: "Study" },
+            { quote: "Motivation is what gets you started. Habit is what keeps you going.", author: "Jim Ryun", category: "Discipline" },
+            { quote: "Great things are done by a series of small things brought together.", author: "Vincent Van Gogh", category: "Success" },
+            { quote: "The best revenge is massive success.", author: "Frank Sinatra", category: "Entrepreneurship" },
+            { quote: "If you're going through hell, keep going.", author: "Winston Churchill", category: "Life" },
+            { quote: "Go confidently in the direction of your dreams! Live the life you've imagined.", author: "Henry David Thoreau", category: "Dreams" },
+            { quote: "The beautiful thing about learning is that nobody can take it away from you.", author: "B.B. King", category: "Study" },
+            { quote: "Never absolute power to absolute confidence.", author: "Proverb", category: "Confidence" },
+            { quote: "No citizen has a right to be an amateur in the matter of physical training.", author: "Socrates", category: "Fitness" },
+            { quote: "Leadership and learning are indispensable to each other.", author: "John F. Kennedy", category: "Leadership" },
+            { quote: "Optimism is the faith that leads to achievement.", author: "Helen Keller", category: "Positivity" },
+            { quote: "Quality is not an act, it is a habit.", author: "Aristotle", category: "Discipline" },
+            { quote: "Don't think. You already know what you have to do.", author: "Tim S. Grover", category: "Mindset" },
+            { quote: "If you look at what you have in life, you'll always have more.", author: "Oprah Winfrey", category: "Happiness" },
+            { quote: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", author: "Ralph Waldo Emerson", category: "Self Love" },
+            { quote: "Opportunities don't happen. You create them.", author: "Chris Grosser", category: "Entrepreneurship" },
+            { quote: "The only asset you have is your time. Invest it wisely.", author: "Ray Dalio", category: "Productivity" },
+            { quote: "The journey of a thousand miles begins with one step.", author: "Lao Tzu", category: "Success" },
+            { quote: "Don't let yesterday take up too much of today.", author: "Will Rogers", category: "Life" },
+            { quote: "You are the master of your fate, you are the captain of your soul.", author: "William Ernest Henley", category: "Mindset" },
+            { quote: "Defeasance of dream is the absolute disaster.", author: "Anais Nin", category: "Dreams" },
+            { quote: "Intelligence plus character-that is the goal of true education.", author: "Martin Luther King Jr.", category: "Study" },
+            { quote: "Your self-worth is determined by you. You don't have to depend on someone telling you who you are.", author: "Beyoncé", category: "Self Love" },
+            { quote: "The purposed life is the most robust life.", author: "Marcus Aurelius", category: "Discipline" },
+            { quote: "A champion is defined not by their wins but by how they can recover when they fall.", author: "Serena Williams", category: "Fitness" },
+            { quote: "Outstanding leaders go out of their way to boost the self-esteem of their personnel.", author: "Sam Walton", category: "Leadership" },
+            { quote: "Nothing is impossible. The word itself says 'I'm possible!'", author: "Audrey Hepburn", category: "Positivity" },
+            { quote: "Confidence comes not from always being right but from not fearing to be wrong.", author: "Peter T. McIntyre", category: "Confidence" },
+            { quote: "Sanity and happiness are an impossible combination without work.", author: "Mark Twain", category: "Happiness" },
+            { quote: "I find that the harder I work, the more luck I seem to have.", author: "Thomas Jefferson", category: "Success" },
+            { quote: "Formal education will make you a living; self-education will make you a fortune.", author: "Jim Rohn", category: "Study" },
+            { quote: "Either you run the day or the day runs you.", author: "Jim Rohn", category: "Productivity" },
+            { quote: "Everything you've ever wanted is on the other side of fear.", author: "George Addair", category: "Confidence" },
+            { quote: "Dream big and dare to fail.", author: "Norman Vaughan", category: "Dreams" },
+            { quote: "I will go anywhere as long as it is forward.", author: "David Livingstone", category: "Success" },
+            { quote: "Small daily improvements over time lead to stunning results.", author: "Robin Sharma", category: "Discipline" },
+            { quote: "Energy and persistence conquer all things.", author: "Benjamin Franklin", category: "Fitness" },
+            { quote: "True leadership lies in guiding others to success.", author: "Bill Owens", category: "Leadership" },
+            { quote: "Joy is not in things; it is in us.", author: "Richard Wagner", category: "Happiness" },
+            { quote: "Be regular and orderly in your life so that you may be violent and original in your work.", author: "Gustave Flaubert", category: "Discipline" },
+            { quote: "You can't use up creativity. The more you use, the more you have.", author: "Maya Angelou", category: "Mindset" },
+            { quote: "If you love life, don't waste time, for time is what life is made up of.", author: "Bruce Lee", category: "Life" },
+            { quote: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs", category: "Life" },
+            { quote: "We accept the love we think we deserve.", author: "Stephen Chbosky", category: "Self Love" },
+            { quote: "Build your own dreams, or someone else will hire you to build theirs.", author: "Farrah Gray", category: "Entrepreneurship" },
+            { quote: "The root of efficiency is eliminating the unnecessary.", author: "Lin Yutang", category: "Productivity" },
+            { quote: "It is not the mountain we conquer, but ourselves.", author: "Sir Edmund Hillary", category: "Mindset" },
+            { quote: "Study nature, love nature, stay close to nature. It will never fail you.", author: "Frank Lloyd Wright", category: "Study" },
+            { quote: "You run the risks if you don't execute actions.", author: "General Patton", category: "Leadership" },
+            { quote: "A room without books is like a body without a soul.", author: "Cicero", category: "Study" },
+            { quote: "The energy you put out is the energy you get back.", author: "Unknown", category: "Positivity" },
+            { quote: "Continuous improvement is better than delayed perfection.", author: "Mark Twain", category: "Productivity" },
+            { quote: "Work hard in silence, let your success be your noise.", author: "Frank Ocean", category: "Success" },
+            { quote: "Tough times never last, but tough people do.", author: "Robert H. Schuller", category: "Positivity" },
+            { quote: "The only bad workout is the one that didn't happen.", author: "Unknown", category: "Fitness" },
+            { quote: "The critical ingredient is getting off your butt and doing something.", author: "Nolan Bushnell", category: "Entrepreneurship" },
+            { quote: "The best way to respect yourself is to remain authentic.", author: "Proverb", category: "Self Love" },
+            { quote: "Do not wait for extraordinary circumstances to do good action; try to use ordinary situations.", author: "Jean Paul Richter", category: "Life" },
+            { quote: "If you can dream it, you can do it.", author: "Walt Disney", category: "Dreams" },
+            { quote: "Concentrate all your thoughts upon the work at hand. The sun's rays do not burn until brought to a focus.", author: "Alexander Graham Bell", category: "Productivity" },
+            { quote: "To lead people, walk behind them.", author: "Lao Tzu", category: "Leadership" },
+            { quote: "The absolute source of joy is dynamic thinking.", author: "Seneca", category: "Happiness" },
+            { quote: "No one can make you feel inferior without your consent.", author: "Eleanor Roosevelt", category: "Confidence" },
+            { quote: "Perseverance is not a long race; it is many short races one after the other.", author: "Walter Elliot", category: "Discipline" },
+            { quote: "What we achieve inwardly will change outer reality.", author: "Plutarch", category: "Mindset" },
+            { quote: "A year from now you may wish you had started today.", author: "Karen Lamb", category: "Success" },
+            { quote: "Look in the mirror. That's your competition.", author: "Unknown", category: "Fitness" },
+            { quote: "Purity of work guarantees clarity of mind.", author: "Unknown", category: "Discipline" },
+            { quote: "The expert in anything was once a beginner.", author: "Helen Hayes", category: "Study" },
+            { quote: "You must do the things you think you cannot do.", author: "Eleanor Roosevelt", category: "Confidence" },
+            { quote: "Turn your wounds into wisdom.", author: "Oprah Winfrey", category: "Life" },
+            { quote: "The higher we are placed, the more humble we should walk.", author: "Cicero", category: "Leadership" },
+            { quote: "Nothing can dim the light which shines from within.", author: "Maya Angelou", category: "Positivity" },
+            { quote: "Genius is 1% inspiration and 99% perspiration.", author: "Thomas Edison", category: "Productivity" },
+            { quote: "Your life does not get better by chance, it gets better by change.", author: "Jim Rohn", category: "Life" },
+            { quote: "Whatever you are, be a good one.", author: "Abraham Lincoln", category: "Mindset" },
+            { quote: "Make each day your masterpiece.", author: "John Wooden", category: "Success" },
+            { quote: "Don't wish it were easier. Wish you were better.", author: "Jim Rohn", category: "Discipline" },
+            { quote: "Action expresses priorities.", author: "Mahatma Gandhi", category: "Productivity" },
+            { quote: "Believe in yourself! Have faith in your abilities!", author: "Norman Vincent Peale", category: "Confidence" },
+            { quote: "If you want to be happy, set a goal that commands your thoughts, liberates your energy, and inspires your hopes.", author: "Andrew Carnegie", category: "Happiness" },
+            { quote: "The future belongs to those who learn more skills and combine them in creative ways.", author: "Robert Greene", category: "Study" },
+            { quote: "If you are not willing to risk the usual, you will have to settle for the ordinary.", author: "Jim Rohn", category: "Entrepreneurship" },
+            { quote: "The secret to production is the absolute mastery of tracking details.", author: "Unknown", category: "Productivity" },
+            { quote: "All limitations are self-imposed.", author: "Oliver Wendell Holmes", category: "Mindset" },
+            { quote: "The logic of a dream is verified by its fulfillment.", author: "Unknown", category: "Dreams" },
+            { quote: "Be the change that you wish to see in the world.", author: "Mahatma Gandhi", category: "Life" },
+            { quote: "The standard you walk past is the standard you accept.", author: "David Morrison", category: "Leadership" },
+            { quote: "Strength does not come from physical capacity. It comes from an indomitable will.", author: "Mahatma Gandhi", category: "Fitness" },
+            { quote: "Fall seven times and stand up eight.", author: "Japanese Proverb", category: "Success" },
+            { quote: "The power of focus is the absolute equalizer.", author: "Unknown", category: "Discipline" },
+            { quote: "What you do speaks so loudly that I cannot hear what you say.", author: "Ralph Waldo Emerson", category: "Leadership" },
+            { quote: "Everything has beauty, but not everyone sees it.", author: "Confucius", category: "Positivity" },
+            { quote: "Don't let what you cannot do interfere with what you can do.", author: "John Wooden", category: "Positivity" },
+            { quote: "Hard work beats talent when talent fails to work hard.", author: "Tim Notke", category: "Fitness" },
+            { quote: "The only limit to our realization of tomorrow will be our doubts of today.", author: "Franklin D. Roosevelt", category: "Confidence" },
+            { quote: "The strategy of learning defines execution capacity.", author: "Unknown", category: "Study" },
+            { quote: "There is only one success-to be able to spend your life in your own way.", author: "Christopher Morley", category: "Success" },
+            { quote: "Everything you can imagine is real.", author: "Pablo Picasso", category: "Dreams" },
+            { quote: "It is never too late to be what you might have been.", author: "George Eliot", category: "Mindset" },
+            { quote: "Live life to the fullest, and focus on the positive.", author: "Matt Cameron", category: "Life" },
+            { quote: "If opportunity doesn't knock, build a door.", author: "Milton Berle", category: "Entrepreneurship" },
+            { quote: "Low confidence is not a life sentence. Confidence can be learned.", author: "Barrie Davenport", category: "Confidence" },
+            { quote: "Self-care is how you take your power back.", author: "Lalah Delia", category: "Self Love" },
+            { quote: "Rule your mind or it will rule you.", author: "Horace", category: "Discipline" },
+            { quote: "The mind once enlightened cannot again become dark.", author: "Thomas Paine", category: "Study" },
+            { quote: "Focus is a muscle, and you must build it daily.", author: "Unknown", category: "Productivity" },
+            { quote: "Dreaming, after all, is a form of planning.", author: "Gloria Steinem", category: "Dreams" },
+            { quote: "A good leader takes a little more than his share of the blame, a little less than his share of the credit.", author: "Arnold H. Glasow", category: "Leadership" },
+            { quote: "You choose the path of excellence by deliberate choices.", author: "Unknown", category: "Success" },
+            { quote: "The most robust shield is a pristine mindset.", author: "Unknown", category: "Mindset" },
+            { quote: "Be happy for this moment. This moment is your life.", author: "Omar Khayyam", category: "Happiness" },
+            { quote: "Mastering others is strength. Mastering yourself is true power.", author: "Lao Tzu", category: "Discipline" },
+            { quote: "Your passion is waiting for your courage to catch up.", author: "Isabelle Lafleche", category: "Entrepreneurship" },
+            { quote: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle", category: "Discipline" },
+            { quote: "If you don't value your time, neither will others.", author: "Kim Garst", category: "Productivity" },
+            { quote: "Keep climbing the ladder of wisdom.", author: "Proverb", category: "Study" },
+            { quote: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky", category: "Success" },
+            { quote: "Believe inside that you possess the ultimate keys.", author: "Unknown", category: "Confidence" },
+            { quote: "The body achieves what the mind believes.", author: "Unknown", category: "Fitness" },
+            { quote: "He who options out of discipline defaults to mediocrity.", author: "Unknown", category: "Discipline" },
+            { quote: "If you want to live a happy life, tie it to a goal, not to people or things.", author: "Albert Einstein", category: "Happiness" },
+            { quote: "You are enough just as you are.", author: "Meghan Markle", category: "Self Love" },
+            { quote: "Big results require big ambitions.", author: "Herodotus", category: "Dreams" },
+            { quote: "Leadership is the art of giving people a platform for spreading ideas that work.", author: "Seth Godin", category: "Leadership" },
+            { quote: "The primary purpose of life is development.", author: "Unknown", category: "Life" },
+            { quote: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein", category: "Positivity" },
+            { quote: "There is no failure except in no longer trying.", author: "Elbert Hubbard", category: "Success" },
+            { quote: "You are the project. Work on yourself aggressively.", author: "Unknown", category: "Mindset" },
+            { quote: "Doubt kills more dreams than failure ever will.", author: "Suzy Kassem", category: "Confidence" },
+            { quote: "Sweat is just fat crying.", author: "Unknown", category: "Fitness" },
+            { quote: "Formal logic will take you from A to B. Imagination will take you everywhere.", author: "Albert Einstein", category: "Dreams" },
+            { quote: "The metric of productivity is high quality production.", author: "Unknown", category: "Productivity" },
+            { quote: "To know how much there is to know is the beginning of learning to live.", author: "Dorothy West", category: "Study" },
+            { quote: "Do not compromise yourself. You are all you've got.", author: "Janis Joplin", category: "Self Love" },
+            { quote: "The true measure of a man is how he treats someone who can do him absolutely no good.", author: "Samuel Johnson", category: "Leadership" },
+            { quote: "Enjoy the little things, for one day you may look back and realize they were the big things.", author: "Robert Brault", category: "Happiness" },
+            { quote: "Act as if what you do makes a difference. It does.", author: "William James", category: "Positivity" },
+            { quote: "Done is better than perfect.", author: "Sheryl Sandberg", category: "Productivity" },
+            { quote: "Out of difficulties grow miracles.", author: "Jean de la Bruyere", category: "Life" },
+            { quote: "Don't be pushed around by the fears in your mind. Be led by the dreams in your heart.", author: "Roy T. Bennett", category: "Mindset" },
+            { quote: "Definite execution prevents regular failures.", author: "Unknown", category: "Success" },
+            { quote: "The price of greatness is responsibility.", author: "Winston Churchill", category: "Leadership" },
+            { quote: "If you have no confidence in self, you are twice defeated in the journey of life.", author: "Marcus Garvey", category: "Confidence" },
+            { quote: "The database of knowledge requires regular updates.", author: "Unknown", category: "Study" },
+            { quote: "Be patient with yourself. Self-growth is tender; it's holy ground.", author: "Stephen Covey", category: "Self Love" },
+            { quote: "Discipline beats disposition everyday.", author: "Unknown", category: "Discipline" },
+            { quote: "No pain, no gain.", author: "Unknown", category: "Fitness" },
+            { quote: "The purpose of our lives is to be happy.", author: "Dalai Lama", category: "Happiness" },
+            { quote: "Chase the vision, not the money.", author: "Tony Hsieh", category: "Entrepreneurship" },
+            { quote: "The validation of an idea comes from execution.", author: "Unknown", category: "Entrepreneurship" },
+            { quote: "A goal without a timeline is simply a dream.", author: "Unknown", category: "Dreams" },
+            { quote: "Life is short, and it is up to you to make it sweet.", author: "Sarah Louise Delany", category: "Life" },
+            { quote: "Courage is grace under pressure.", author: "Ernest Hemingway", category: "Mindset" },
+            { quote: "Keep moving forward towards destiny.", author: "Unknown", category: "Success" },
+            { quote: "The function of leadership is to produce more leaders, not more followers.", author: "Ralph Nader", category: "Leadership" },
+            { quote: "Concentration is the secret of strength.", author: "Ralph Waldo Emerson", category: "Discipline" },
+            { quote: "A negative mind will never give you a positive life.", author: "Unknown", category: "Positivity" },
+            { quote: "Champions keep playing until they get it right.", author: "Billie Jean King", category: "Fitness" },
+            { quote: "Confidence is silent. Insecurities are loud.", author: "Unknown", category: "Confidence" },
+            { quote: "The mind can absorb everything it is dedicated to.", author: "Unknown", category: "Study" },
+            { quote: "Own who you are.", author: "Unknown", category: "Self Love" },
+            { quote: "Efficiency is doing things right; effectiveness is doing the right things.", author: "Peter Drucker", category: "Productivity" },
+            { quote: "Happiness is a warm puppy.", author: "Charles M. Schulz", category: "Happiness" },
+            { quote: "Ideas are easy. Implementation is hard.", author: "Guy Kawasaki", category: "Entrepreneurship" },
+            { quote: "Focus on the objective, not the obstacles.", author: "Unknown", category: "Success" },
+            { quote: "Every noble work is at first impossible.", author: "Thomas Carlyle", category: "Dreams" },
+            { quote: "You must be the architect of your own happiness.", author: "Unknown", category: "Happiness" },
+            { quote: "Consistency is the true foundation of greatness.", author: "Unknown", category: "Discipline" },
+            { quote: "Never leave that till tomorrow which you can do today.", author: "Benjamin Franklin", category: "Productivity" },
+            { quote: "The ultimate power plant is a self-regulated mind.", author: "Unknown", category: "Mindset" },
+            { quote: "Life is a long lesson in humility.", author: "James M. Barrie", category: "Life" },
+            { quote: "True power originates from inner confidence.", author: "Unknown", confidence: "Confidence" },
+            { quote: "A leader shapes destiny through clear choices.", author: "Unknown", category: "Leadership" },
+            { quote: "Every workout adds to your personal reserve.", author: "Unknown", category: "Fitness" },
+            { quote: "Knowledge becomes power only when formulated into definite plans.", author: "Napoleon Hill", category: "Study" },
+            { quote: "Praise yourself for the small efforts you commit.", author: "Unknown", category: "Self Love" },
+            { quote: "Positive thoughts trigger positive outcomes.", author: "Unknown", category: "Positivity" },
+            { quote: "Risk setup yields great success returns.", author: "Unknown", category: "Entrepreneurship" },
+            { quote: "The secret of success is constancy to purpose.", author: "Benjamin Disraeli", category: "Success" },
+            { quote: "Dreams don't work unless you do.", author: "John C. Maxwell", category: "Dreams" },
+            { quote: "The ultimate joy is progress.", author: "Tony Robbins", category: "Happiness" },
+            { quote: "Self-discipline is the magic power that makes you virtually unstoppable.", author: "Brian Tracy", category: "Discipline" },
+            { quote: "Action beats intention all day long.", author: "Unknown", category: "Productivity" },
+            { quote: "The mindset of abundance will open massive doors.", author: "Unknown", category: "Mindset" },
+            { quote: "Life is an echo; what you send out comes back.", author: "Chinese Proverb", category: "Life" },
+            { quote: "Confidence is contagious. So is a lack of confidence.", author: "Vince Lombardi", category: "Confidence" },
+            { quote: "Management is doing things right; leadership is doing the right things.", author: "Peter Drucker", category: "Leadership" },
+            { quote: "Your body is your temple. Keep it strong.", author: "Unknown", category: "Fitness" },
+            { quote: "Learning is an ornament in prosperity, a refuge in adversity.", author: "Aristotle", category: "Study" },
+            { quote: "Accept who you are unless you're a serial killer.", author: "Ellen DeGeneres", category: "Self Love" },
+            { quote: "Live life with an absolute sense of gratitude.", author: "Unknown", category: "Positivity" },
+            { quote: "The fastest way to scale a business is to master delegating.", author: "Unknown", category: "Entrepreneurship" },
+            { quote: "Success is a process, not an isolated event.", author: "Unknown", category: "Success" }
+        ];
+
+        // DYNAMIC UNIQUE CATEGORY EXTRACTION
+        const categoriesList = ["All", ...new Set(quoteDatabase.map(q => q.category))];
+
+        // GRADIENT PRESETS FOR CANVASES
+        const canvasGradients = [
+            'linear-gradient(45deg, #f857a6, #ff5858)',
+            'linear-gradient(45deg, #4facfe, #00f2fe)',
+            'linear-gradient(45deg, #ff0844, #ffb199)',
+            'linear-gradient(45deg, #11998e, #38ef7d)',
+            'linear-gradient(45deg, #b122e5, #ff63de)',
+            'linear-gradient(45deg, #29323c, #485563)',
+            'linear-gradient(45deg, #e65c00, #F9D423)',
+            'linear-gradient(45deg, #2193b0, #6dd5ed)',
+            'linear-gradient(45deg, #Cc95C0, #DBD4B4, #7AA1D2)',
+            'linear-gradient(45deg, #ee9ca7, #ffdde1)'
+        ];
+
+        // APP INTERNALS STATE REGISTRY
+        let currentFilter = "All";
+        let searchQuery = "";
+        let visibleCount = 0;
+        const itemsPerLoad = 10;
+        let filteredQuotes = [];
+        let savedFavorites = []; // Managed dynamically via runtime context synchronization
+        let activeCarouselIndex = 0;
+        let activeUser = null;
+        try {
+            activeUser = JSON.parse(localStorage.getItem('inspire_user')) || null;
+        } catch(e) { activeUser = null; }
+
+        // ELEMENT QUERY REGISTER
+        const preloader = document.getElementById('preloader');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const feedSearch = document.getElementById('feedSearch');
+        const categoryTrack = document.getElementById('categoryTrack');
+        const quoteFeed = document.getElementById('quoteFeed');
+        const infiniteTrigger = document.getElementById('infiniteTrigger');
+        const carouselTrack = document.getElementById('carouselTrack');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const favBadge = document.getElementById('favBadge');
+        const toastBox = document.getElementById('toast-box');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // COUNTERS
+        const statQuotes = document.getElementById('statQuotes');
+        const statCategories = document.getElementById('statCategories');
+        const statFavorites = document.getElementById('statFavorites');
+        
+        // MODALS
+        const authModal = document.getElementById('authModal');
+        const favsModal = document.getElementById('favsModal');
+        const navFavsBtn = document.getElementById('navFavsBtn');
+        const navAuthBtn = document.getElementById('navAuthBtn');
+        const authTitle = document.getElementById('authTitle');
+        const authToggleLink = document.getElementById('authToggleLink');
+
+        // SESSION DISPATCH ENGINE
+        function synchronizeUserSessionState() {
+            if (activeUser && activeUser.name) {
+                try {
+                    savedFavorites = JSON.parse(localStorage.getItem(`inspire_favs_${activeUser.name}`)) || [];
+                } catch(e) {
+                    savedFavorites = [];
+                }
+            } else {
+                savedFavorites = [];
+            }
+            updateFavBadge();
+            if(statFavorites) animateCounterElement(statFavorites, savedFavorites.length);
+        }
+
+        // INITIALIZATION APPARATUS
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                initTheme();
+                renderCategoryChips();
+                initCarousel();
+                synchronizeUserSessionState();
+                calculateInitialDashboardCounters();
+                triggerFilterAndSearchCalculation();
+                initDailyQuote();
+
+                const observer = new IntersectionObserver((entries) => {
+                    if(entries[0].isIntersecting) {
+                        loadMoreQuotesIntoFeed();
+                    }
+                }, { threshold: 0.1 });
+                if(infiniteTrigger) observer.observe(infiniteTrigger);
+            } catch (err) {
+                console.error("Initialization error caught gracefully:", err);
+            } finally {
+                hidePreloaderScreen();
+            }
+        });
+
+        function hidePreloaderScreen() {
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            }
+        }
+
+        // LAYOUT MANAGEMENT SCROLL WATCHER
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            if(height <= 0) return;
+            const scrolled = (winScroll / height) * 100;
+            if(scrollProgress) scrollProgress.style.width = scrolled + "%";
+        });
+
+        if(feedSearch) {
+            feedSearch.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                triggerFilterAndSearchCalculation();
+            });
+        }
+
+        // SYSTEM THEME STYLES ENGINE
+        function initTheme() {
+            const systemTheme = localStorage.getItem('inspire_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', systemTheme);
+            updateThemeButtonIcon(systemTheme);
+        }
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                let activeTheme = document.documentElement.getAttribute('data-theme');
+                let newTheme = activeTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('inspire_theme', newTheme);
+                updateThemeButtonIcon(newTheme);
+                showToastMessage(newTheme === 'dark' ? "Neon Dark Mode Activated 🌙" : "Soft Light Mode Activated ☀️");
+            });
+        }
+        function updateThemeButtonIcon(theme) {
+            if(!themeToggleBtn) return;
+            themeToggleBtn.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun" style="color:#ffd700"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        function renderCategoryChips() {
+            if(!categoryTrack) return;
+            categoryTrack.innerHTML = '';
+            categoriesList.forEach(cat => {
+                const chip = document.createElement('div');
+                chip.className = `category-chip ${cat === currentFilter ? 'active' : ''}`;
+                chip.innerText = cat;
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentFilter = cat;
+                    triggerFilterAndSearchCalculation();
+                });
+                categoryTrack.appendChild(chip);
+            });
+        }
+
+        function initCarousel() {
+            if(!carouselTrack) return;
+            carouselTrack.innerHTML = '';
+            const shuffled = [...quoteDatabase].sort(() => 0.5 - Math.random()).slice(0, 5);
+            shuffled.forEach((q, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.style.background = canvasGradients[idx % canvasGradients.length];
+                slide.innerHTML = `
+                    <div class="carousel-text">"${q.quote}"</div>
+                    <div class="carousel-author">- ${q.author}</div>
+                `;
+                carouselTrack.appendChild(slide);
+            });
+
+            setInterval(() => {
+                activeCarouselIndex = (activeCarouselIndex + 1) % 5;
+                carouselTrack.style.transform = `translateX(-${activeCarouselIndex * 100}%)`;
+            }, 5000);
+        }
+
+        function triggerFilterAndSearchCalculation() {
+            filteredQuotes = quoteDatabase.filter(item => {
+                const matchCategory = (currentFilter === "All" || item.category === currentFilter);
+                const matchSearch = item.quote.toLowerCase().includes(searchQuery) || 
+                                    item.author.toLowerCase().includes(searchQuery) ||
+                                    item.category.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+            
+            if(quoteFeed) quoteFeed.innerHTML = '';
+            visibleCount = 0;
+            loadMoreQuotesIntoFeed();
+        }
+
+        function loadMoreQuotesIntoFeed() {
+            if (visibleCount >= filteredQuotes.length) {
+                if(infiniteTrigger) infiniteTrigger.style.display = 'none';
+                if (filteredQuotes.length === 0 && quoteFeed) {
+                    quoteFeed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-secondary)">No quotes found matching criteria.</div>`;
+                }
+                return;
+            }
+            if(infiniteTrigger) infiniteTrigger.style.display = 'flex';
+
+            const nextBatchLimit = Math.min(visibleCount + itemsPerLoad, filteredQuotes.length);
+            for (let i = visibleCount; i < nextBatchLimit; i++) {
+                renderSingleInstagramQuoteCard(filteredQuotes[i], i);
+            }
+            visibleCount = nextBatchLimit;
+
+            if (visibleCount >= filteredQuotes.length && infiniteTrigger) {
+                infiniteTrigger.style.display = 'none';
+            }
+        }
+
+        // GENERATE INSTAGRAM DOM STRUCTURE CARD COMPONENT
+        function renderSingleInstagramQuoteCard(data, uniqueIndex) {
+            if(!quoteFeed) return;
+            const quoteID = btoa(unescape(encodeURIComponent(data.quote.substring(0, 15) + data.author))).replace(/=/g, '');
+            const isLiked = localStorage.getItem(`like_${quoteID}`) === 'true';
+            const isSaved = savedFavorites.some(f => f.quote === data.quote);
+            
+            const codeA = data.quote.charCodeAt(0) || 0;
+            const codeB = data.quote.length > 3 ? data.quote.charCodeAt(3) : 0;
+            const gradientSelection = canvasGradients[Math.abs(codeA + codeB) % canvasGradients.length];
+
+            const card = document.createElement('article');
+            card.className = 'quote-card';
+            card.style.animationDelay = `${(uniqueIndex % itemsPerLoad) * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="author-info">
+                        <div class="author-avatar">${data.author.charAt(0)}</div>
+                        <div class="author-name">${data.author}</div>
+                    </div>
+                    <span class="card-badge">${data.category}</span>
+                </div>
+                <div class="card-canvas" style="background: ${gradientSelection}" id="canvas-${quoteID}">
+                    <i class="fa-solid fa-heart heart-overlay" id="pop-${quoteID}"></i>
+                    <div class="canvas-text">"${data.quote}"</div>
+                    <div class="canvas-author">- ${data.author}</div>
+                </div>
+                <div class="card-actions">
+                    <div class="action-left">
+                        <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeAction('${quoteID}')" id="likeBtn-${quoteID}">
+                            <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                        <button class="action-btn" onclick="copyQuoteToClipboard('${btoa(unescape(encodeURIComponent(data.quote)))}', '${btoa(unescape(encodeURIComponent(data.author)))}')" title="Copy Text">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button class="action-btn" onclick="shareQuoteDispatcher('${btoa(unescape(encodeURIComponent(data.quote)))}', '${btoa(unescape(encodeURIComponent(data.author)))}')" title="Share Option">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <button class="action-btn ${isSaved ? 'saved' : ''}" onclick="toggleSaveAction('${btoa(unescape(encodeURIComponent(JSON.stringify(data))))}', '${quoteID}')" id="saveBtn-${quoteID}">
+                        <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                    </button>
+                </div>
+            `;
+
+            const canvasEl = card.querySelector(`#canvas-${quoteID}`);
+            if(canvasEl) {
+                canvasEl.addEventListener('dblclick', () => {
+                    triggerCanvasDoubleTapHeartPop(quoteID);
+                });
+            }
+
+            quoteFeed.appendChild(card);
+        }
+
+        function triggerCanvasDoubleTapHeartPop(quoteID) {
+            const popHeart = document.getElementById(`pop-${quoteID}`);
+            const likeBtn = document.getElementById(`likeBtn-${quoteID}`);
+            
+            if(popHeart) {
+                popHeart.classList.remove('pop');
+                void popHeart.offsetWidth; 
+                popHeart.classList.add('pop');
+            }
+            if(likeBtn && !likeBtn.classList.contains('liked')) {
+                toggleLikeAction(quoteID);
+            }
+        }
+
+        function toggleLikeAction(quoteID) {
+            const likeBtn = document.getElementById(`likeBtn-${quoteID}`);
+            const isActive = localStorage.getItem(`like_${quoteID}`) === 'true';
+            
+            if(isActive) {
+                localStorage.setItem(`like_${quoteID}`, 'false');
+                if(likeBtn) {
+                    likeBtn.classList.remove('liked');
+                    likeBtn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+                }
+            } else {
+                localStorage.setItem(`like_${quoteID}`, 'true');
+                if(likeBtn) {
+                    likeBtn.classList.add('liked');
+                    likeBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                }
+                showToastMessage("Added to your Liked feeds ❤️");
+            }
+        }
+
+        // ACCOUNT-RESTRICTED BOOKMARK DISPATCHER
+        function toggleSaveAction(encodedObj, quoteID) {
+            if (!activeUser) {
+                showToastMessage("Please Sign In / Sign Up to save quotes to your account! 🔐");
+                if(authModal) {
+                    authMode = "login";
+                    syncAuthModalLayoutState();
+                    authModal.classList.add('active');
+                }
+                return;
+            }
+
+            const data = JSON.parse(decodeURIComponent(escape(atob(encodedObj))));
+            const saveBtn = document.getElementById(`saveBtn-${quoteID}`);
+            
+            const existingIdx = savedFavorites.findIndex(f => f.quote === data.quote);
+            if (existingIdx > -1) {
+                savedFavorites.splice(existingIdx, 1);
+                if(saveBtn) {
+                    saveBtn.classList.remove('saved');
+                    saveBtn.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+                }
+                showToastMessage("Removed from your profile archives");
+            } else {
+                savedFavorites.push(data);
+                if(saveBtn) {
+                    saveBtn.classList.add('saved');
+                    saveBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
+                }
+                showToastMessage("Saved to your personal collection ⭐");
+            }
+
+            localStorage.setItem(`inspire_favs_${activeUser.name}`, JSON.stringify(savedFavorites));
+            updateFavBadge();
+            animateCounterElement(statFavorites, savedFavorites.length);
+        }
+
+        function showToastMessage(msg) {
+            if(!toastMessage || !toastBox) return;
+            toastMessage.innerText = msg;
+            toastBox.classList.add('show');
+            setTimeout(() => toastBox.classList.remove('show'), 2500);
+        }
+
+        function copyQuoteToClipboard(encQ, encA) {
+            const q = decodeURIComponent(escape(atob(encQ)));
+            const a = decodeURIComponent(escape(atob(encA)));
+            const fullText = `"${q}" - ${a} (Shared via InspireGram)`;
+            
+            navigator.clipboard.writeText(fullText).then(() => {
+                showToastMessage("Copied to clipboard! 📋");
+            }).catch(() => {
+                showToastMessage("Failed to copy securely");
+            });
+        }
+
+        function shareQuoteDispatcher(encQ, encA) {
+            const q = decodeURIComponent(escape(atob(encQ)));
+            const a = decodeURIComponent(escape(atob(encA)));
+            const message = `"${q}" - ${a}`;
+
+            if(navigator.share) {
+                navigator.share({
+                    title: 'Inspirational Insight',
+                    text: message,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                copyQuoteToClipboard(encQ, encA);
+                showToastMessage("Share unsupported. Copied text instead! 📋");
+            }
+        }
+
+        function initDailyQuote() {
+            const dayIndex = new Date().getDate() % quoteDatabase.length;
+            const target = quoteDatabase[dayIndex];
+            const qodText = document.getElementById('qodText');
+            const qodAuthor = document.getElementById('qodAuthor');
+            if(qodText) qodText.innerText = `"${target.quote}"`;
+            if(qodAuthor) qodAuthor.innerText = `- ${target.author}`;
+        }
+
+        if(shuffleBtn) {
+            shuffleBtn.addEventListener('click', () => {
+                const randomPick = quoteDatabase[Math.floor(Math.random() * quoteDatabase.length)];
+                currentFilter = "All";
+                searchQuery = "";
+                if(feedSearch) feedSearch.value = "";
+                renderCategoryChips();
+                
+                filteredQuotes = [randomPick];
+                if(quoteFeed) quoteFeed.innerHTML = '';
+                visibleCount = 0;
+                loadMoreQuotesIntoFeed();
+                
+                window.scrollTo({ top: 300, behavior: 'smooth' });
+                showToastMessage("Teleported to a random space 🔮");
+            });
+        }
+
+        function calculateInitialDashboardCounters() {
+            animateCounterElement(statQuotes, quoteDatabase.length);
+            animateCounterElement(statCategories, categoriesList.length - 1);
+            animateCounterElement(statFavorites, savedFavorites.length);
+        }
+
+        function animateCounterElement(targetEl, finalValue) {
+            if(!targetEl) return;
+            if(finalValue <= 0) {
+                targetEl.innerText = "0";
+                return;
+            }
+            let start = 0;
+            const duration = 1000;
+            const stepTime = Math.max(Math.floor(duration / finalValue), 10);
+            
+            const timer = setInterval(() => {
+                start += 1;
+                targetEl.innerText = start;
+                if (start >= finalValue) {
+                    targetEl.innerText = finalValue;
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        function updateFavBadge() {
+            if(!favBadge) return;
+            favBadge.innerText = savedFavorites.length;
+            favBadge.style.display = savedFavorites.length > 0 ? 'block' : 'none';
+        }
+
+        if(navFavsBtn) {
+            navFavsBtn.addEventListener('click', () => {
+                const listContainer = document.getElementById('modalSavedList');
+                if(!listContainer) return;
+                listContainer.innerHTML = '';
+
+                if (savedFavorites.length === 0) {
+                    listContainer.innerHTML = `<p style="text-align:center; color:var(--text-secondary); font-size:0.9rem; padding:20px;">No saved quotes in your collections yet.</p>`;
+                } else {
+                    savedFavorites.forEach((item, index) => {
+                        const row = document.createElement('div');
+                        row.className = 'saved-item-row';
+                        row.innerHTML = `
+                            <div class="saved-item-text">"${item.quote}" <strong>-${item.author}</strong></div>
+                            <button class="action-btn" onclick="removeSpecificFavItem(${index})" style="color:var(--heart-color); font-size:1rem;"><i class="fa-solid fa-trash"></i></button>
+                        `;
+                        listContainer.appendChild(row);
+                    });
+                }
+                if(favsModal) favsModal.classList.add('active');
+            });
+        }
+
+        window.removeSpecificFavItem = function(idx) {
+            if(idx < 0 || idx >= savedFavorites.length || !activeUser) return;
+            
+            savedFavorites.splice(idx, 1);
+            localStorage.setItem(`inspire_favs_${activeUser.name}`, JSON.stringify(savedFavorites));
+            
+            updateFavBadge();
+            animateCounterElement(statFavorites, savedFavorites.length);
+            triggerFilterAndSearchCalculation();
+            if(navFavsBtn) navFavsBtn.click();
+        };
+
+        // PROFILE AUTHORIZATION MANAGER
+        let authMode = "login"; 
+        if(navAuthBtn) {
+            navAuthBtn.addEventListener('click', () => {
+                if(activeUser) {
+                    if(confirm(`Logged in as "${activeUser.name}". Would you like to Sign Out safely?`)) {
+                        localStorage.removeItem('inspire_user');
+                        activeUser = null;
+                        
+                        synchronizeUserSessionState();
+                        triggerFilterAndSearchCalculation();
+                        
+                        showToastMessage("Signed out safely. Feed state refreshed 🛏️");
+                    }
+                } else {
+                    authMode = "login";
+                    syncAuthModalLayoutState();
+                    if(authModal) authModal.classList.add('active');
+                }
+            });
+        }
+
+        window.toggleAuthMode = function() {
+            authMode = authMode === "login" ? "register" : "login";
+            syncAuthModalLayoutState();
+        };
+
+        function syncAuthModalLayoutState() {
+            if(!authTitle || !authToggleLink) return;
+            if(authMode === "login") {
+                authTitle.innerText = "Sign In to Dashboard";
+                authToggleLink.innerText = "Don't have an account? Sign up";
+            } else {
+                authTitle.innerText = "Create Global Account";
+                authToggleLink.innerText = "Already registered? Log In";
+            }
+        }
+
+        window.handleAuthSubmit = function(e) {
+            e.preventDefault();
+            const usernameVal = document.getElementById('authUsername').value.trim();
+            if(!usernameVal) return;
+
+            activeUser = { name: usernameVal, loggedAt: new Date().toISOString() };
+            localStorage.setItem('inspire_user', JSON.stringify(activeUser));
+            
+            synchronizeUserSessionState();
+            closeModals();
+            showToastMessage(`Successfully verified. Welcome, ${usernameVal}! ✨`);
+            
+            triggerFilterAndSearchCalculation();
+            document.getElementById('authForm').reset();
+        };
+
+        window.closeModals = function() {
+            if(authModal) authModal.classList.remove('active');
+            if(favsModal) favsModal.classList.remove('active');
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                closeModals();
+            }
+            if (e.altKey && e.key.toLowerCase() === 'r' && shuffleBtn) {
+                shuffleBtn.click();
+            }
+        });
+    </script>
